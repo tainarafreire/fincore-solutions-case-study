@@ -75,3 +75,15 @@ Each error log entry includes:
 - Processing Status
 
 This information allows the IT Operations team to identify rejected transactions, investigate the causes, and maintain data traceability throughout the integration process.
+
+### 2.7 Reporting and Data Availability
+
+After successful processing and storage, transaction data becomes available for management reporting in FinCore Analytics.
+
+Reports use transaction status information to distinguish completed, pending, and cancelled operations.
+
+Cancelled transactions may be included in cancellation reports but must not be counted as completed financial operations.
+
+The Management Department uses these reports to monitor financial operations, evaluate business performance, and support decision-making.
+
+The accuracy and completeness of reporting depend on the successful integration and processing of transaction data from the FinCore ERP system.
