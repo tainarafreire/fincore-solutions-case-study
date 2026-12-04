@@ -56,3 +56,22 @@ Once a batch is prepared, the Integration Service sends the transaction data to 
 The API response provides information about the request execution. However, a successful HTTP response does not necessarily mean that every transaction in the batch was successfully validated and stored.
 
 The Integration Service must also verify the processing results returned by the Analytics application.
+
+### 2.6 Data Validation and Processing
+
+After receiving a batch, FinCore Analytics validates each transaction according to the defined data validation rules.
+
+Transactions that meet the validation requirements are processed and stored in the Analytics database.
+
+Transactions that fail validation are rejected and recorded in an error log for further investigation.
+
+Each error log entry includes:
+
+- Transaction ID
+- Batch ID
+- Error Code
+- Error Description
+- Timestamp
+- Processing Status
+
+This information allows the IT Operations team to identify rejected transactions, investigate the causes, and maintain data traceability throughout the integration process.
