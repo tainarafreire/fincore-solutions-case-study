@@ -38,3 +38,21 @@ The Integration Service identifies transactions eligible for data transfer accor
 - Pending transactions are not sent until their financial status changes.
 
 These rules help ensure that only appropriate transaction records are transferred to FinCore Analytics.
+
+### 2.4 Batch Preparation
+
+The Integration Service collects eligible transactions that have not yet been successfully transferred to FinCore Analytics.
+
+Transactions are grouped into batches with a maximum capacity of 100 records.
+
+The batch processing cycle runs every 15 minutes. Each batch receives a unique Batch ID to support tracking, monitoring, and troubleshooting.
+
+If fewer than 100 eligible transactions are available, the service can send a smaller batch.
+
+### 2.5 Data Transmission
+
+Once a batch is prepared, the Integration Service sends the transaction data to FinCore Analytics through a REST API.
+
+The API response provides information about the request execution. However, a successful HTTP response does not necessarily mean that every transaction in the batch was successfully validated and stored.
+
+The Integration Service must also verify the processing results returned by the Analytics application.
