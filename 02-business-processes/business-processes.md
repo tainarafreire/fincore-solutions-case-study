@@ -86,4 +86,20 @@ Cancelled transactions may be included in cancellation reports but must not be c
 
 The Management Department uses these reports to monitor financial operations, evaluate business performance, and support decision-making.
 
+## 3. System Integration Architecture
+
+FinCore Solutions uses an integrated application architecture to support financial transaction management and business reporting.
+
+The architecture consists of two main enterprise applications: FinCore ERP and FinCore Analytics.
+
+FinCore ERP acts as the source system, responsible for registering and storing original financial transactions.
+
+FinCore Analytics acts as the target system, responsible for receiving, validating, processing, and storing transaction data for analytical purposes.
+
+An Integration Service coordinates data exchange between these applications through a REST API using a batch processing approach.
+
+Each application operates with its own separate database to maintain data separation and support different operational and analytical requirements.
+
+
+
 The accuracy and completeness of reporting depend on the successful integration and processing of transaction data from the FinCore ERP system.
