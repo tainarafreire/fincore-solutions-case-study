@@ -186,3 +186,95 @@ The integration process follows this sequence:
 8. The Integration Service verifies the processing results and updates the integration statuses.
 
 This architecture ensures that transaction data can be transferred, validated, monitored, and made available for analytical reporting.
+
+### 3.2 Integration Monitoring and Error Handling
+
+The integration process requires continuous monitoring to ensure that transaction data is successfully transferred from the ERP system to the Analytics system.
+
+The Integration Service monitors both batch-level and transaction-level processing to identify failures and maintain data consistency.
+
+#### 3.2.1 Integration Monitoring
+
+Integration monitoring is performed at two levels:
+
+- **Batch-level monitoring:** Tracks each batch using its unique Batch ID, including the number of transactions sent and the overall processing result.
+- **Transaction-level monitoring:** Tracks each transaction individually, allowing the identification of successfully processed and failed records.
+
+Monitoring at both levels is necessary because a batch may be successfully received by the Analytics API while some individual transactions are rejected during validation or processing.
+
+For example, a batch containing 100 transactions may be received successfully, but only 95 transactions may be processed and stored.
+
+#### 3.2.2 Logging
+
+The Analytics system maintains error logs to record information about transactions that fail during validation or processing.
+
+Each error log contains the following information:
+
+| Field | Description |
+|---|---|
+| Transaction ID | Identifies the affected transaction. |
+| Batch ID | Identifies the batch associated with the transaction. |
+| Error Code | Provides a code to classify the error. |
+| Error Description | Describes the reason for the failure. |
+| Timestamp | Records when the error occurred. |
+| Processing Status | Indicates the transaction processing result. |
+
+Logs provide evidence for incident investigation and help Application Support analysts identify the cause of integration failures.
+
+#### 3.2.3 Error Classification
+
+Integration errors are classified into two categories:
+
+**Transient Errors**
+
+Temporary failures that may be resolved without changes to the transaction data.
+
+Examples:
+- Temporary API unavailability.
+- Connection failures.
+- Communication timeouts.
+
+These errors may be handled through retry mechanisms.
+
+**Permanent Errors**
+
+Failures that require investigation or correction before the transaction can be processed successfully.
+
+Examples:
+- Missing mandatory fields.
+- Invalid transaction amounts.
+- Incorrect data formats.
+- Missing Transaction IDs.
+
+Repeating the same request without correcting the underlying issue is unlikely to resolve these errors.
+
+#### 3.2.4 Retry Policy
+
+The Integration Service uses a retry policy to handle temporary integration failures.
+
+For this simulated architecture, the following retry intervals are proposed:
+
+| Attempt | Interval |
+|---|---|
+| Initial attempt | Immediate |
+| Retry 1 | After 1 minute |
+| Retry 2 | After 5 minutes |
+| Retry 3 | After 15 minutes |
+
+If all retry attempts fail, the transaction must be marked as failed and made available for further investigation.
+
+Retries should primarily be applied to transient errors. Permanent errors require correction before another processing attempt.
+
+#### 3.2.5 Duplicate Prevention and Idempotency
+
+Duplicate prevention ensures that the same transaction is not stored multiple times in the Analytics database.
+
+A potential duplication scenario occurs when the Analytics system successfully processes a transaction, but the Integration Service does not receive the response due to a communication failure.
+
+Before retrying the transaction, the system must verify whether it has already been processed.
+
+The Transaction ID is used as a unique identifier to support duplicate detection.
+
+The Analytics system must also enforce idempotent processing, ensuring that repeated requests containing the same Transaction ID do not create duplicate records.
+
+This mechanism helps maintain data consistency between the ERP and Analytics systems.
